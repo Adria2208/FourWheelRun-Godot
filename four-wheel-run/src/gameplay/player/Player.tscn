@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cwtj1uxoxdj7n"]
+
+[ext_resource type="Texture2D" uid="uid://pus3gkck831c" path="res://assets/sprites/main_game/entity/player/PlayerSprite.png" id="1_khxic"]
+[ext_resource type="Script" uid="uid://ddd0govqea8a4" path="res://src/components/PacmanMovement.gd" id="2_yfsif"]
+[ext_resource type="Script" uid="uid://drrs08fwtbci2" path="res://src/components/TopDownInput.gd" id="4_qeda6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_egshk"]
+radius = 8.0
+
+[node name="Player" type="CharacterBody2D" unique_id=650726911]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2130178307]
+texture = ExtResource("1_khxic")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1442325263]
+shape = SubResource("CircleShape2D_egshk")
+
+[node name="TopDownInput" type="Node" parent="." unique_id=2056630559]
+script = ExtResource("4_qeda6")
+
+[node name="PacmanMovement" type="Node2D" parent="." unique_id=1196716688 node_paths=PackedStringArray("actor", "top_down_input")]
+script = ExtResource("2_yfsif")
+actor = NodePath("..")
+top_down_input = NodePath("../TopDownInput")
