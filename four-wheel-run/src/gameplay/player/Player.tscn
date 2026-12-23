@@ -18,7 +18,9 @@ shape = SubResource("CircleShape2D_egshk")
 [node name="TopDownInput" type="Node" parent="." unique_id=2056630559]
 script = ExtResource("4_qeda6")
 
-[node name="PacmanMovement" type="Node2D" parent="." unique_id=1196716688 node_paths=PackedStringArray("actor", "top_down_input")]
+[node name="PacmanMovement" type="Node" parent="." unique_id=1565965294 node_paths=PackedStringArray("actor", "top_down_input", "sprite")]
 script = ExtResource("2_yfsif")
 actor = NodePath("..")
 top_down_input = NodePath("../TopDownInput")
+sprite = NodePath("../Sprite2D")
+metadata/_custom_type_script = "uid://ddd0govqea8a4"
