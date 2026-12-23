@@ -1,26 +1,27 @@
 [gd_scene format=3 uid="uid://cwtj1uxoxdj7n"]
 
 [ext_resource type="Texture2D" uid="uid://pus3gkck831c" path="res://assets/sprites/main_game/entity/player/PlayerSprite.png" id="1_khxic"]
-[ext_resource type="Script" uid="uid://ddd0govqea8a4" path="res://src/components/PacmanMovement.gd" id="2_yfsif"]
+[ext_resource type="PackedScene" uid="uid://bgp2kmojlg6ed" path="res://src/components/PacmanMovement.tscn" id="3_km0ph"]
 [ext_resource type="Script" uid="uid://drrs08fwtbci2" path="res://src/components/TopDownInput.gd" id="4_qeda6"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_egshk"]
-radius = 8.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_yfsif"]
+radius = 7.0
 
 [node name="Player" type="CharacterBody2D" unique_id=650726911]
+collision_mask = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2130178307]
 texture = ExtResource("1_khxic")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1442325263]
-shape = SubResource("CircleShape2D_egshk")
+position = Vector2(5.9604645e-08, 3.3881318e-21)
+rotation = 1.5707964
+shape = SubResource("CircleShape2D_yfsif")
 
 [node name="TopDownInput" type="Node" parent="." unique_id=2056630559]
 script = ExtResource("4_qeda6")
 
-[node name="PacmanMovement" type="Node" parent="." unique_id=1565965294 node_paths=PackedStringArray("actor", "top_down_input", "sprite")]
-script = ExtResource("2_yfsif")
+[node name="PacmanMovement" parent="." unique_id=1874092214 node_paths=PackedStringArray("actor", "top_down_input", "sprite") instance=ExtResource("3_km0ph")]
 actor = NodePath("..")
 top_down_input = NodePath("../TopDownInput")
 sprite = NodePath("../Sprite2D")
-metadata/_custom_type_script = "uid://ddd0govqea8a4"
