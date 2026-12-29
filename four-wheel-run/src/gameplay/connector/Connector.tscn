@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://doddfgtjs0ekx"]
+
+[ext_resource type="Script" uid="uid://qxoyx22l1ge6" path="res://src/gameplay/connector/connector.gd" id="1_fm1ol"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rxvfv"]
+size = Vector2(16, 16)
+
+[node name="Connector" type="Node2D" unique_id=1801258594]
+script = ExtResource("1_fm1ol")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1743704402]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1485534424]
+shape = SubResource("RectangleShape2D_rxvfv")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

@@ -1,6 +1,5 @@
+class_name MazeMovement
 extends Node
-
-## Grid-based movement for a 16x16 character on an 8x8 tile map.
 
 @export var direction_input: DirectionInput
 @export var body: Node2D
@@ -8,14 +7,17 @@ extends Node
 @export var speed := 240 # pixels per second
 
 var tile_map: TileMapLayer
+var teleport_pos: Vector2
+
+var wants_teleport := false
 var current_direction := Vector2.RIGHT
 var next_direction := Vector2.RIGHT
 var unspent_pixels := 0.0 # movement pixels earned but not yet used
 
-
 func _ready() -> void:
 	# Find the level's wall map, wherever it is in the scene tree
 	tile_map = get_tree().get_first_node_in_group("walls") as TileMapLayer
+	
 	assert(tile_map != null, "No TileMapLayer in the 'walls' group.")
 	assert(body != null, "'body' is not set in %s." % self.name)
 	assert(sprite != null, "'sprite' is not set in %s." % self.name)
@@ -35,6 +37,11 @@ func _physics_process(delta: float) -> void:
 		next_direction = pressed_direction
 
 	move_pixel_by_pixel(delta)
+	
+	if wants_teleport :
+		body.global_position = teleport_pos
+		body.reset_physics_interpolation()
+		wants_teleport = false
 
 
 ## Moves in 1px steps, testing each one so we dont overshoot and get stuck inside a wall.
@@ -85,3 +92,15 @@ func can_fit_at(center_position: Vector2) -> bool:
 				return false
 	
 	return true
+	
+	
+func teleport(new_pos) -> void:
+	teleport_pos = new_pos.round()
+	wants_teleport = true
+	
+	
+func get_direction() -> Vector2: 
+	return current_direction
+	
+func set_global_position(pos: Vector2) -> void:
+	body.global_position = pos

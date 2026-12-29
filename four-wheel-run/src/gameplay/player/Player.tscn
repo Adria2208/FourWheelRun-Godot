@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://chtad0k5wdeqo" path="res://src/components/MazeMovement.gd" id="3_km0ph"]
 [ext_resource type="Script" uid="uid://drrs08fwtbci2" path="res://src/components/direction_input/TopDownInput.gd" id="4_qeda6"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_km0ph"]
+size = Vector2(8, 8)
+
 [node name="Player" type="Node2D" unique_id=537570040]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2130178307]
@@ -17,3 +20,8 @@ script = ExtResource("3_km0ph")
 direction_input = NodePath("../TopDownInput")
 body = NodePath("..")
 sprite = NodePath("../Sprite2D")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=963513754]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=129633166]
+shape = SubResource("RectangleShape2D_km0ph")
