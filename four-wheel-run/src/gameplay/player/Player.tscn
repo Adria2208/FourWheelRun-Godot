@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cwtj1uxoxdj7n"]
+
+[ext_resource type="Texture2D" uid="uid://pus3gkck831c" path="res://assets/sprites/main_game/entity/player/PlayerSprite.png" id="1_khxic"]
+[ext_resource type="Script" uid="uid://chtad0k5wdeqo" path="res://src/components/MazeMovement.gd" id="3_km0ph"]
+[ext_resource type="Script" uid="uid://drrs08fwtbci2" path="res://src/components/direction_input/TopDownInput.gd" id="4_qeda6"]
+
+[node name="Player" type="Node2D" unique_id=537570040]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2130178307]
+texture = ExtResource("1_khxic")
+
+[node name="TopDownInput" type="Node" parent="." unique_id=2056630559]
+script = ExtResource("4_qeda6")
+
+[node name="MazeMovement" type="Node" parent="." unique_id=747122616 node_paths=PackedStringArray("direction_input", "body", "sprite")]
+script = ExtResource("3_km0ph")
+direction_input = NodePath("../TopDownInput")
+body = NodePath("..")
+sprite = NodePath("../Sprite2D")

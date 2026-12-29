@@ -2,21 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cm1q4pt7k5wil"
-path="res://.godot/imported/Node.png-d904f5b61948804cd2f5f5df5233e050.ctex"
+uid="uid://da7w1hj57f34q"
+path="res://.godot/imported/TileMap_FourWheelRun.png-b622007c106c4f068601dd0267455645.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/main_game/debug/Node.png"
-dest_files=["res://.godot/imported/Node.png-d904f5b61948804cd2f5f5df5233e050.ctex"]
+source_file="res://assets/sprites/main_game/wall/TileMap_FourWheelRun.png"
+dest_files=["res://.godot/imported/TileMap_FourWheelRun.png-b622007c106c4f068601dd0267455645.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0
