@@ -4,15 +4,18 @@ extends Node
 @export var direction_input: DirectionInput
 @export var body: Node2D
 @export var sprite: Sprite2D
-@export var speed := 240 # pixels per second
+@export var speed := 120 # pixels per second
 
 var tile_map: TileMapLayer
 var teleport_pos: Vector2
+
+var current_intersection: Node2D = null
 
 var wants_teleport := false
 var current_direction := Vector2.RIGHT
 var next_direction := Vector2.RIGHT
 var unspent_pixels := 0.0 # movement pixels earned but not yet used
+var intersection_tolerance := 5
 
 func _ready() -> void:
 	# Find the level's wall map, wherever it is in the scene tree
@@ -51,15 +54,28 @@ func move_pixel_by_pixel(delta: float) -> void:
 	while unspent_pixels >= 1.0:
 		# would the character fit 1px in the next direction?
 		var next_position := body.global_position + next_direction
-
-		# If it can, turn that way
+#
+		# 	#If it can, turn that way
 		if current_direction != next_direction and can_fit_at(next_position):
 			current_direction = next_direction
 			sprite.rotation = current_direction.angle()
 			# Don't interpolate the rotation, change it instantly
 			sprite.reset_physics_interpolation()
 		else:
-			# If it cant, remember the wanted direction and we'll try again on the next pixel.
+			# Trying to correct a late input
+			if current_direction != next_direction and current_intersection != null:
+				# Is the intersection between the range tolerance?
+				var i := 1
+				var found := false
+				while !found and i <= intersection_tolerance:  # Maybe use pixels moved in 'n' frames rather than absolute pixel tolerance?
+					if current_intersection.global_position == body.global_position + -current_direction * i:
+						found = true
+						current_direction = next_direction
+						teleport(current_intersection.global_position)
+					i += 1
+						
+			# If it couldn't turn and the late input correction failed, remember the wanted direction 
+			# and we'll try again on the next pixel.
 			
 			# Can we keep going the previous direction?
 			next_position = body.global_position + current_direction
@@ -102,5 +118,8 @@ func teleport(new_pos) -> void:
 func get_direction() -> Vector2: 
 	return current_direction
 	
+func set_intersection(intersection: Node2D):
+	current_intersection = intersection
+
 func set_global_position(pos: Vector2) -> void:
 	body.global_position = pos

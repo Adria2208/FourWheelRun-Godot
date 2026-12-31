@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://da7w1hj57f34q" path="res://assets/sprites/main_game/wall/TileMap_FourWheelRun.png" id="1_v74sb"]
 [ext_resource type="PackedScene" uid="uid://cwtj1uxoxdj7n" path="res://src/gameplay/player/Player.tscn" id="2_v74sb"]
 [ext_resource type="PackedScene" uid="uid://doddfgtjs0ekx" path="res://src/gameplay/connector/Connector.tscn" id="3_wos7f"]
+[ext_resource type="PackedScene" uid="uid://busaqwr7xcc4s" path="res://src/gameplay/intersection/Intersection.tscn" id="4_4qr7b"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wos7f"]
 texture = ExtResource("1_v74sb")
@@ -54,7 +55,7 @@ tile_set = SubResource("TileSet_egshk")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=753154360]
 
 [node name="Player" parent="." unique_id=537570040 instance=ExtResource("2_v74sb")]
-position = Vector2(-48, 56)
+position = Vector2(0, 56)
 
 [node name="Connector Collection" type="Node" parent="." unique_id=992834577]
 
@@ -87,3 +88,6 @@ exit = NodePath("../Connector BR")
 position = Vector2(48, 136)
 direction = Vector2(0, -1)
 exit = NodePath("../Connector TR")
+
+[node name="Intersection" parent="." unique_id=1496115245 instance=ExtResource("4_4qr7b")]
+position = Vector2(48, 56)
